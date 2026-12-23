@@ -15,9 +15,8 @@ A machine learning project that detects fraudulent credit card transactions usin
 ```
 credit-card-fraud-detection/
 │
-├── Credit_Card_Fraud_Detection.ipynb   # Main Jupyter Notebook
-├── creditcard.csv                      # Input dataset (transaction records)
-├── LICENSE                             # MIT License
+├── Credit Card Fraud Detection.ipynb   # Main Jupyter Notebook
+├── creditcard.csv                    # Download separately (not tracked)
 └── README.md                           # Project documentation
 ```
 
@@ -29,6 +28,7 @@ The dataset (`creditcard.csv`) contains anonymized credit card transactions labe
 
 | Feature | Description |
 |---|---|
+| `Time` | Seconds elapsed since the first recorded transaction |
 | `V1` – `V28` | PCA-transformed features (anonymized for confidentiality) |
 | `Amount` | Transaction amount in currency units |
 | `Class` | **Target variable** — `1` = Fraud, `0` = Normal |
@@ -71,10 +71,10 @@ wget -O creditcard.csv "https://media.geeksforgeeks.org/wp-content/uploads/20240
 
 ### 5. Train-Test Split
 - 80% training / 20% testing
-- `random_state=42` for reproducibility
+- `random_state=42` for the split only; it is not stratified
 
 ### 6. Model Training
-- **Algorithm:** `RandomForestClassifier` (default hyperparameters)
+- **Algorithm:** `RandomForestClassifier` (default hyperparameters; model random state is not fixed)
 - Trained directly on the raw split without scaling
 
 ### 7. Evaluation
@@ -86,7 +86,7 @@ A comprehensive set of metrics is reported:
 | **Precision** | Of predicted frauds, how many are real? |
 | **Recall** | Of actual frauds, how many were caught? |
 | **F1-Score** | Harmonic mean of Precision and Recall |
-| **MCC** | Best single metric for imbalanced binary classification |
+| **MCC** | A useful correlation-based metric incorporating all four confusion-matrix outcomes |
 | **Confusion Matrix** | Visual breakdown of TP, FP, TN, FN |
 
 ---
@@ -108,31 +108,24 @@ A comprehensive set of metrics is reported:
 ### Prerequisites
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
+python -m pip install notebook pandas numpy matplotlib seaborn scikit-learn
 ```
 
 ### Run the Notebook
 
 ```bash
-jupyter notebook Credit_Card_Fraud_Detection.ipynb
+jupyter notebook "Credit Card Fraud Detection.ipynb"
 ```
 
-> **Note:** Update the hardcoded dataset path in the notebook to a relative path:
-> ```python
-> # Change this:
-> data = pd.read_csv('C:\\Study content\\ML\\DATASETS\\creditcard.csv')
->
-> # To this:
-> data = pd.read_csv('creditcard.csv')
-> ```
+Run from the repository root with `creditcard.csv` in the notebook working directory. The loading cell uses a relative path and explains how to obtain the dataset if it is missing.
 
 ---
 
 ## 📈 Results
 
-The model outputs the following on the test set:
-- Printed metrics: Accuracy, Precision, Recall, F1-Score, MCC
-- A **Confusion Matrix heatmap** (Blues palette) with `Normal` vs `Fraud` labels
+The saved data exploration contains 284,807 records: 492 fraudulent and 284,315 legitimate (about 0.173% fraud). Predicting every record as legitimate would get about 99.83% accuracy on that full dataset, so accuracy alone is not informative.
+
+The notebook defines test accuracy, precision, recall, F1, MCC and a confusion-matrix plot. These cells have no saved numerical results; run them before claiming any model performance. The notebook is an educational experiment, distinct from the [interactive FraudLens Streamlit prototype](https://github.com/Kris-Zar/FraudLens).
 
 ---
 
@@ -147,6 +140,6 @@ The model outputs the following on the test set:
 
 ---
 
-## 📄 License
+## Scope
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This is a learning project, not a production fraud-detection system. The dataset is supplied separately; check its terms before redistributing it.

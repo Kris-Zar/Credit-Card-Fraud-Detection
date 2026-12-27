@@ -71,14 +71,14 @@ wget -O creditcard.csv "https://media.geeksforgeeks.org/wp-content/uploads/20240
 
 ### 5. Train-Test Split
 - 80% training / 20% testing
-- `random_state=42` for the split only; it is not stratified
+- `random_state=42` with `stratify=yData` to preserve the rare fraud-class proportion
 
 ### 6. Model Training
-- **Algorithm:** `RandomForestClassifier` (default hyperparameters; model random state is not fixed)
+- **Algorithm:** `RandomForestClassifier(random_state=42)` (other hyperparameters use library defaults)
 - Trained directly on the raw split without scaling
 
 ### 7. Evaluation
-A comprehensive set of metrics is reported:
+A comprehensive set of metrics is reported. Undefined precision, recall or F1 is represented as zero, and the confusion matrix always uses labels `[0, 1]` (Normal, Fraud). The fixed seeds make repeat runs comparable within the same library environment.
 
 | Metric | Why It Matters for Fraud Detection |
 |---|---|

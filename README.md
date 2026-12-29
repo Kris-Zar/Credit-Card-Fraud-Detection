@@ -6,7 +6,7 @@ A machine learning project that detects fraudulent credit card transactions usin
 
 ## 📌 Repository Description
 
-> Detects fraudulent credit card transactions using a Random Forest Classifier — featuring class imbalance analysis, correlation heatmap, and a full evaluation suite including Precision, Recall, F1-Score, MCC, and a Confusion Matrix.
+> Detects fraudulent credit card transactions using a Random Forest Classifier — featuring class imbalance analysis, correlation heatmap, and a full evaluation suite including Precision, Recall, F1-Score, MCC, Average Precision, a precision–recall curve, and a Confusion Matrix.
 
 ---
 
@@ -87,6 +87,8 @@ A comprehensive set of metrics is reported. Undefined precision, recall or F1 is
 | **Recall** | Of actual frauds, how many were caught? |
 | **F1-Score** | Harmonic mean of Precision and Recall |
 | **MCC** | A useful correlation-based metric incorporating all four confusion-matrix outcomes |
+| **Average Precision (AP)** | Summarizes precision–recall ranking quality across thresholds; compare against holdout fraud prevalence |
+| **Precision–Recall Curve** | Shows the trade-off between finding more fraud and generating more false alerts |
 | **Confusion Matrix** | Visual breakdown of TP, FP, TN, FN |
 
 ---
@@ -125,7 +127,7 @@ Run from the repository root with `creditcard.csv` in the notebook working direc
 
 The saved data exploration contains 284,807 records: 492 fraudulent and 284,315 legitimate (about 0.173% fraud). Predicting every record as legitimate would get about 99.83% accuracy on that full dataset, so accuracy alone is not informative.
 
-The notebook defines test accuracy, precision, recall, F1, MCC and a confusion-matrix plot. These cells have no saved numerical results; run them before claiming any model performance. The notebook is an educational experiment, distinct from the [interactive FraudLens Streamlit prototype](https://github.com/Kris-Zar/FraudLens).
+The notebook defines test accuracy, precision, recall, F1, MCC, average precision and confusion-matrix and precision–recall plots. AP and the curve use the forest's positive-class scores rather than its hard labels; the no-skill reference is the actual holdout fraud fraction. AP is a ranking metric, not calibrated fraud probability. These cells have no saved numerical results; run them before claiming any model performance. The notebook is an educational experiment, distinct from the [interactive FraudLens Streamlit prototype](https://github.com/Kris-Zar/FraudLens).
 
 ---
 
@@ -134,7 +136,7 @@ The notebook defines test accuracy, precision, recall, F1, MCC and a confusion-m
 - Handle class imbalance using **SMOTE**, **undersampling**, or `class_weight='balanced'`
 - Tune `RandomForestClassifier` hyperparameters with `GridSearchCV`
 - Compare with other algorithms: XGBoost, Isolation Forest, Logistic Regression
-- Add **ROC-AUC curve** for a fuller picture of classifier performance
+- Add **ROC-AUC** alongside precision–recall analysis; choose operational thresholds using validation data, not the final holdout
 - Use **cross-validation** for more robust evaluation
 - Apply **feature scaling** (`StandardScaler`) to the `Amount` column
 

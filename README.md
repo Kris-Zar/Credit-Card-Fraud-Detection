@@ -52,7 +52,7 @@ wget -O creditcard.csv "https://media.geeksforgeeks.org/wp-content/uploads/20240
 ## ⚙️ Workflow
 
 ### 1. Data Loading & Exploration
-- Dataset loaded using `pandas`
+- Dataset loaded using `pandas`; validates the expected 31 numeric columns and binary labels before analysis (extra columns are not used as features)
 - `.head()` and `.describe()` used for initial inspection
 
 ### 2. Class Distribution Analysis
@@ -71,7 +71,7 @@ wget -O creditcard.csv "https://media.geeksforgeeks.org/wp-content/uploads/20240
 
 ### 5. Train-Test Split
 - 80% training / 20% testing
-- `random_state=42` with `stratify=yData` to preserve the rare fraud-class proportion
+- `random_state=42` with `stratify=yData` to preserve the rare fraud-class proportion; checks that both classes appear in both partitions
 
 ### 6. Model Training
 - **Algorithm:** `RandomForestClassifier(random_state=42)` (other hyperparameters use library defaults)
@@ -125,7 +125,7 @@ Run from the repository root with `creditcard.csv` in the notebook working direc
 
 ## 📈 Results
 
-The saved data exploration contains 284,807 records: 492 fraudulent and 284,315 legitimate (about 0.173% fraud). Predicting every record as legitimate would get about 99.83% accuracy on that full dataset, so accuracy alone is not informative.
+Earlier data exploration recorded 284,807 records: 492 fraudulent and 284,315 legitimate (about 0.173% fraud). Predicting every record as legitimate would get about 99.83% accuracy on that full dataset, so accuracy alone is not informative.
 
 The notebook defines test accuracy, precision, recall, F1, MCC, average precision and confusion-matrix and precision–recall plots. AP and the curve use the forest's positive-class scores rather than its hard labels; the no-skill reference is the actual holdout fraud fraction. AP is a ranking metric, not calibrated fraud probability. These cells have no saved numerical results; run them before claiming any model performance. The notebook is an educational experiment, distinct from the [interactive FraudLens Streamlit prototype](https://github.com/Kris-Zar/FraudLens).
 
@@ -138,7 +138,7 @@ The notebook defines test accuracy, precision, recall, F1, MCC, average precisio
 - Compare with other algorithms: XGBoost, Isolation Forest, Logistic Regression
 - Add **ROC-AUC** alongside precision–recall analysis; choose operational thresholds using validation data, not the final holdout
 - Use **cross-validation** for more robust evaluation
-- Apply **feature scaling** (`StandardScaler`) to the `Amount` column
+- Compare scaling within a training-only preprocessing pipeline for scale-sensitive alternatives such as Logistic Regression (the Random Forest does not require it)
 
 ---
 

@@ -17,6 +17,7 @@ credit-card-fraud-detection/
 │
 ├── Credit Card Fraud Detection.ipynb   # Main Jupyter Notebook
 ├── creditcard.csv                    # Download separately (not tracked)
+├── tests/                           # Synthetic notebook regression tests
 └── README.md                           # Project documentation
 ```
 
@@ -120,6 +121,18 @@ jupyter notebook "Credit Card Fraud Detection.ipynb"
 ```
 
 Run from the repository root with `creditcard.csv` in the notebook working directory. The loading cell uses a relative path and explains how to obtain the dataset if it is missing.
+
+---
+
+## Run the regression tests
+
+After installing the notebook dependencies, run:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests execute the actual notebook cells against temporary synthetic transactions using a headless plot backend. They cover rare-class splitting, positive-class scores and metrics, and clear failures for missing or invalid input. No real transaction data or external download is needed.
 
 ---
 
